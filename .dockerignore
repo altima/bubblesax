@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+*.md
+LICENSE
+.gitignore
+.dockerignore
+docker-compose.yml
+Dockerfile
+scratchpad
+*.log

@@ -1,0 +1,65 @@
+name: "🐞 Fehler melden"
+description: "Etwas funktioniert nicht wie erwartet."
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für deine Meldung! Dies ist eine private Eigenentwicklung und kann Fehler enthalten.
+        **Bitte niemals Passwörter, Session-IDs oder echte personenbezogene Daten posten.**
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Was ist passiert?
+      description: Beschreibe den Fehler und was du stattdessen erwartet hast.
+      placeholder: "Beim Öffnen der E-Mails erscheint …"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Reproduzieren
+      placeholder: |
+        1. Anmelden
+        2. Auf „Dateien" gehen
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Betroffener Bereich
+      options:
+        - Anmeldung / Konten
+        - E-Mails
+        - Nachrichten
+        - Dateien
+        - Fotoalben / ZIP
+        - Oberfläche / Darstellung
+        - Sonstiges
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Umgebung
+      description: Browser, Betriebssystem, Gerät (Desktop/Smartphone), Hosting (lokal/GitHub Pages/Docker)
+      placeholder: "z. B. Firefox 130, Android, Smartphone, GitHub Pages"
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Konsolenausgabe (optional)
+      description: Fehler aus der Browser-Entwicklerkonsole (F12). Bitte vorher sensible Daten entfernen.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Bestätigung
+      options:
+        - label: Ich habe keine Passwörter oder personenbezogenen Daten eingefügt.
+          required: true
+        - label: Ich habe geprüft, ob dazu bereits ein Issue existiert.
+          required: true

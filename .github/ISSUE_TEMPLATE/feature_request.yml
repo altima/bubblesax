@@ -1,0 +1,28 @@
+name: "💡 Funktionswunsch"
+description: "Idee oder Verbesserungsvorschlag."
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Welches Problem löst der Vorschlag?
+      placeholder: "Ich würde gerne …, weil …"
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Gewünschte Lösung
+      placeholder: "Es wäre hilfreich, wenn …"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativen / Kontext (optional)
+  - type: markdown
+    attributes:
+      value: |
+        Hinweis: Nur möglich, wenn die LernSax-API das unterstützt. Dies ist ein Hobbyprojekt –
+        Umsetzung ohne Zusage.

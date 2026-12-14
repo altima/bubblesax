@@ -1,0 +1,21 @@
+BubbleSax
+Copyright 2026 the BubbleSax authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+BubbleSax is a private, unofficial development. It is not affiliated with
+LernSax, WebWeaver or DigiOnline.
+
+It builds on publicly available, unofficial documentation of the LernSax /
+WebWeaver API, and on the following community projects that document or
+implement access to LernSax (gratefully acknowledged; all trademarks belong to
+their respective owners):
+
+  - okok7711/lernsax - Python async LernSax API wrapper
+    https://github.com/okok7711/lernsax
+  - TKFRvisionOfficial - research/notes on the LernSax (WebWeaver) API
+    https://github.com/TKFRvisionOfficial
+  - opensax - reference for the "wws" web-session / photo-album access
+
+These projects were used as references only; their own licenses apply to their
+respective code.

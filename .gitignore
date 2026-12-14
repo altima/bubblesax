@@ -1,0 +1,22 @@
+# Abhängigkeiten / Build
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# lokale/geheime Dateien – niemals committen
+.env
+.env.*
+credentials*.json
+*.local
+scratchpad/

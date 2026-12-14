@@ -1,0 +1,18 @@
+# Start:  docker compose up --build
+# Danach: http://localhost:8000  (bzw. die Tailscale-/LAN-Adresse des Hosts)
+services:
+  bubblesax:
+    build: .
+    image: bubblesax
+    container_name: bubblesax
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # Unprivilegiert betreiben: als Nicht-Root-Benutzer, keine neuen Rechte,
+    # schreibgeschütztes Dateisystem (es wird nur gelesen).
+    user: "node"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
