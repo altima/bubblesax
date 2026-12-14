@@ -41,16 +41,19 @@ async function doLogin(creds, remember) {
   return acc;
 }
 
-async function activate(acc) {
+async function activate(acc, fresh = false) {
   activeAcc = acc; S = sessionFor(acc); Store.setActive(acc.email);
   App.cache = {};
   $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
   buildChrome();
   try {
     await S.ensure();
-    // Fortgesetzte Sitzungen liefern keine Mitgliederliste; fehlt sie, einmal
-    // frisch anmelden, damit die Klassen/Gruppen (Chips, Fotoalben) erscheinen.
-    if ((!S.groups || !S.groups.length) && (acc.password || acc.trustToken)) {
+    // Fortgesetzte bzw. gewechselte Sitzungen einmal frisch anmelden (sofern
+    // Zugangsdaten vorhanden). Ein bloßes reload liefert weder die Mitglieder-
+    // liste noch den vollen Server-Kontext – erst nach einem echten login sind
+    // Gruppen UND Objekte wie Kalender, Aufgaben, Notizen, Messenger zuverlässig
+    // nutzbar. Bei einem gerade erfolgten Login (fresh) ist das nicht nötig.
+    if (!fresh && (acc.password || acc.trustToken)) {
       try { await S.login(); } catch (_) {}
     }
     persistSession(acc, S);
@@ -111,7 +114,7 @@ function initLoginForm() {
     try {
       const acc = await doLogin({ email, password, totp: totp || undefined }, remember);
       $("#liPass").value = ""; $("#liTotp").value = ""; $("#totpField").classList.add("hidden");
-      await activate(acc);
+      await activate(acc, true);   // frisch angemeldet → kein zweiter login nötig
     } catch (e) {
       if (e.totpRequired) { $("#totpField").classList.remove("hidden"); $("#liTotp").focus(); toast("Bitte 2FA-Code eingeben"); }
       else errBox.append(el("div", { class: "err-box" }, e.message || "Anmeldung fehlgeschlagen"));
