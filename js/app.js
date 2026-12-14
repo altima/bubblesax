@@ -47,21 +47,17 @@ async function detectCaps() {
 
 function renderNav() {
   const ni = $("#navItems"); ni.innerHTML = "";
-  const bn = $("#bottomNav"); bn.innerHTML = "";
   for (const n of NAV) {
     if (!navAvailable(n)) continue;
     ni.append(el("button", { class: "nav-item" + (App.view === n.id ? " active" : ""), "data-nav": n.id, onclick: () => { go(n.id); closeSidebar(); } },
       el("span", { html: svg(n.icon) }), el("span", {}, n.label),
       n.id === "mail" ? el("span", { class: "badge hidden", "data-badge": "mail" }) : null));
-    bn.append(el("button", { class: (App.view === n.id ? "active" : ""), "data-nav": n.id, onclick: () => go(n.id) },
-      el("span", { html: svg(n.icon) }), el("span", {}, n.label),
-      n.id === "mail" ? el("span", { class: "badge hidden", "data-badge": "mail-bn" }) : null));
   }
 }
 function setActiveNav() { document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === App.view)); }
 function setBadge(n) {
   const show = n > 0;
-  document.querySelectorAll('[data-badge="mail"],[data-badge="mail-bn"]').forEach(b => { b.classList.toggle("hidden", !show); b.textContent = n > 99 ? "99+" : String(n); });
+  document.querySelectorAll('[data-badge="mail"]').forEach(b => { b.classList.toggle("hidden", !show); b.textContent = n > 99 ? "99+" : String(n); });
 }
 
 /* ---------- Sidebar (mobil) ---------- */
